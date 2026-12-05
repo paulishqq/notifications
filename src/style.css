@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+
+/* Обои чата Telegram */
+.tg-wall-light {
+  background: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.25), transparent 45%),
+              linear-gradient(135deg, #87b394 0%, #6c9b87 52%, #7ea998 100%);
+}
+.tg-wall-dark {
+  background: radial-gradient(circle at 20% 15%, rgba(37,99,235,0.22), transparent 45%),
+              linear-gradient(160deg, #0f172a 0%, #090e1a 100%);
+}
+
+/* Внутренние элементы сообщения Rich UI V2.6 */
+.co-ico {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 1px 5px; border-radius: 5px; font-size: 10.5px; font-weight: 700;
+  background: var(--ico-bg); color: var(--ico-fg); border: 1px solid var(--ico-border);
+  vertical-align: baseline; margin: 0 1px; line-height: 1.25;
+}
+.co-code {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.85em;
+  padding: 1px 5px; border-radius: 4px; background: rgba(37,99,235,0.1); color: #1d4ed8;
+}
+.tg-dark .co-code { background: rgba(96,165,250,0.18); color: #93c5fd; }
+
+.co-table { margin: 7px 0; font-size: 12px; width: 100%; overflow: hidden; }
+.co-table--striped, .co-table--bordered { border: 1px solid rgba(148,163,184,0.32); border-radius: 9px; }
+.co-table__row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 5px 9px; }
+.co-table--bordered .co-table__row + .co-table__row { border-top: 1px solid rgba(148,163,184,0.22); }
+.co-table--striped .co-table__row:nth-child(odd) { background: rgba(148,163,184,0.13); }
+.co-table--borderless .co-table__row { padding: 2.5px 0; }
+.co-table__cell--left { opacity: 0.78; }
+.co-table__cell--right { text-align: right; font-weight: 500; }
+
+.co-pill {
+  display: inline-flex; align-items: center; gap: 3px; padding: 1px 7px;
+  border-radius: 999px; font-size: 11px; font-weight: 600; border: 1px solid transparent;
+  cursor: pointer; transition: opacity 0.15s; vertical-align: baseline;
+}
+.co-pill:hover { opacity: 0.85; }
+.co-pill--default { background: rgba(100,116,139,0.14); color: inherit; border-color: rgba(100,116,139,0.3); }
+.co-pill--primary { background: rgba(37,99,235,0.15); color: #2563eb; border-color: rgba(37,99,235,0.35); }
+.tg-dark .co-pill--primary { color: #60a5fa; }
+.co-pill--success { background: rgba(16,185,129,0.16); color: #059669; border-color: rgba(16,185,129,0.35); }
+.tg-dark .co-pill--success { color: #34d399; }
+.co-pill--danger { background: rgba(225,29,72,0.15); color: #e11d48; border-color: rgba(225,29,72,0.35); }
+.tg-dark .co-pill--danger { color: #fb7185; }
+
+.co-quote {
+  margin: 6px 0; padding: 6px 10px; border-left: 3px solid #10b981;
+  background: rgba(16,185,129,0.09); border-radius: 4px 8px 8px 4px; font-size: 12px; position: relative;
+}
+.co-quote--expandable { cursor: pointer; padding-right: 22px; }
+.co-quote--expandable.is-collapsed .co-quote__body { max-height: 36px; overflow: hidden; }
+.co-quote__chevron { position: absolute; right: 7px; bottom: 5px; font-size: 11px; color: #10b981; }
+
+.co-details {
+  margin: 6px 0; border-radius: 8px; border: 1px solid rgba(148,163,184,0.3);
+  background: rgba(148,163,184,0.08); font-size: 12px; overflow: hidden;
+}
+.co-details__summary { padding: 6px 10px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+.co-details__summary::-webkit-details-marker { display: none; }
+.co-details__summary::after { content: '▾'; font-size: 11px; opacity: 0.7; }
+.co-details[open] .co-details__summary::after { transform: rotate(180deg); }
+.co-details__body { padding: 6px 10px 8px; border-top: 1px dashed rgba(148,163,184,0.28); }
+
+.co-spoiler { filter: blur(5px); background: rgba(100,116,139,0.35); color: transparent; border-radius: 4px; padding: 0 3px; cursor: pointer; transition: 0.2s; }
+.co-spoiler.is-revealed { filter: none; background: rgba(16,185,129,0.15); color: inherit; }
+.co-cmd { color: #2563eb; cursor: pointer; font-weight: 500; }
+.tg-dark .co-cmd { color: #60a5fa; }
+
+@keyframes fxFloat {
+  0% { transform: translate(0, 0) scale(0.4); opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(1.3) rotate(var(--rot)); opacity: 0; }
+}
+.co-fx-particle { position: absolute; pointer-events: none; font-size: 20px; z-index: 30; animation: fxFloat 1.15s ease-out forwards; }
